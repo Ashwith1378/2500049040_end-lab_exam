@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141d">
+    <title>Middleware Monitor</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Middleware Monitor home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Middleware<span class="brand-light">Monitor</span></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="live-label"><span class="live-dot"></span> LIVE MONITORING</span>
+          <button class="notify-button" id="notifications-button" type="button">Enable notifications</button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">SYSTEM OVERVIEW</p>
+        <h1>Your services, <span>at a glance.</span></h1>
+        <p class="intro-copy">A live connection check for your Express server and MongoDB Atlas.</p>
+      </section>
+
+      <section class="overall-card" aria-live="polite">
+        <div class="overall-icon" id="overall-icon" aria-hidden="true">…</div>
+        <div class="overall-copy">
+          <p class="eyebrow">OVERALL HEALTH</p>
+          <h2 id="overall-title">Checking services</h2>
+          <p id="overall-description">Waiting for the first health check.</p>
+        </div>
+        <div class="overall-code">
+          <span>HTTP STATUS</span>
+          <strong id="overall-code">---</strong>
+        </div>
+      </section>
+
+      <section class="services-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CONNECTIONS</p>
+            <h2>Service status</h2>
+          </div>
+          <span class="refresh-label"><span class="refresh-icon" aria-hidden="true">↻</span> Refreshes every 5 seconds</span>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card" id="card-express">
+            <div class="service-heading">
+              <span class="service-icon express-icon" aria-hidden="true">Ex</span>
+              <span class="status-pill status-pending" id="status-express">Checking</span>
+            </div>
+            <h3>Express.js</h3>
+            <p>Web server and API</p>
+            <div class="service-footer">
+              <span>HTTP STATUS</span>
+              <strong id="code-express">---</strong>
+            </div>
+          </article>
+
+          <article class="service-card" id="card-mongoose">
+            <div class="service-heading">
+              <span class="service-icon mongoose-icon" aria-hidden="true">Mo</span>
+              <span class="status-pill status-pending" id="status-mongoose">Checking</span>
+            </div>
+            <h3>Mongoose</h3>
+            <p>MongoDB object modeling</p>
+            <div class="service-footer">
+              <span>HTTP STATUS</span>
+              <strong id="code-mongoose">---</strong>
+            </div>
+          </article>
+
+          <article class="service-card" id="card-atlas">
+            <div class="service-heading">
+              <span class="service-icon atlas-icon" aria-hidden="true">At</span>
+              <span class="status-pill status-pending" id="status-atlas">Checking</span>
+            </div>
+            <h3>MongoDB Atlas</h3>
+            <p>Cloud database connection</p>
+            <div class="service-footer">
+              <span>HTTP STATUS</span>
+              <strong id="code-atlas">---</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span id="last-checked">Last checked: —</span>
+        <span><span class="footer-dot"></span> Health endpoint: <code>/api/health</code></span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

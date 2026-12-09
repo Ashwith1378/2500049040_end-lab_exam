@@ -1,0 +1,19 @@
+{
+  "name": "middleware-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small dashboard for monitoring Express and MongoDB Atlas connectivity.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^9.13.3"
+  }
+}
